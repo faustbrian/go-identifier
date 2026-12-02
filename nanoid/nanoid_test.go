@@ -191,7 +191,7 @@ func TestPreparedCustomDecodingPreservesBoundedConfiguration(t *testing.T) {
 	if err := prepared.UnmarshalJSON(maximumJSON); err != nil || prepared.String() != maximum {
 		t.Fatalf("maximum custom JSON decode = %q, %v", prepared, err)
 	}
-	if err := prepared.UnmarshalJSON(oversizedJSON); !errors.Is(err, identifier.ErrInvalid) || !strings.Contains(err.Error(), "JSON length is invalid") {
+	if err := prepared.UnmarshalJSON(oversizedJSON); err == nil || !errors.Is(err, identifier.ErrInvalid) || !strings.Contains(err.Error(), "JSON length is invalid") {
 		t.Fatalf("oversized custom JSON error = %v", err)
 	}
 	if prepared.Config() != config || prepared.String() != maximum {

@@ -71,7 +71,10 @@ func TestRemainingTypeIDBoundaries(t *testing.T) {
 
 		return now.Add(-time.Millisecond)
 	})
-	failing, _ := NewGenerator("user", identifieruuid.NewV7Generator(clock, bytes.NewReader(make([]byte, 10))))
+	failing, generatorErr := NewGenerator("user", identifieruuid.NewV7Generator(clock, bytes.NewReader(make([]byte, 10))))
+	if generatorErr != nil {
+		t.Fatal(generatorErr)
+	}
 	if _, err := failing.New(); err != nil {
 		t.Fatal(err)
 	}

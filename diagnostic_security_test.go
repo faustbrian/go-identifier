@@ -431,6 +431,9 @@ func rollbackKSUID(current, earlier int64) func() error {
 
 func assertSafeDiagnostic(t *testing.T, err error, classification error) {
 	t.Helper()
+	if err == nil {
+		t.Fatalf("missing %v error", classification)
+	}
 	if !errors.Is(err, classification) {
 		t.Fatalf("error %q does not preserve %v", err, classification)
 	}
