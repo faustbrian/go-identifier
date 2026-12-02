@@ -35,9 +35,12 @@ func TestTimestampAndTopologyLeakageIsExact(t *testing.T) {
 		t.Fatalf("ULID 48-bit timestamp = %d", got)
 	}
 
-	typeIDGenerator, _ := identifiertypeid.NewGenerator(
+	typeIDGenerator, err := identifiertypeid.NewGenerator(
 		"customer", identifieruuid.NewV7Generator(clock, bytes.NewReader(make([]byte, 10))),
 	)
+	if err != nil {
+		t.Fatal(err)
+	}
 	typeIDValue, _ := typeIDGenerator.New()
 	if typeIDValue.Prefix() != "customer" ||
 		typeIDValue.Inspect().Timestamp.UnixMilli() != instant.UnixMilli() {
