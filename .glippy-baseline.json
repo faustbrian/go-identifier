@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "entries": [
+    {
+      "rule_id": "nil-flow",
+      "path": "benchmark_hardening_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "630055422ed6a551a7d1333602e35d0a5a828338259456a64fa934567b0c263a",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "benchmark_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "2f604d03217541b8bf0ae4472bf6cb35dc514ffdf311057d6a91600d84ac6a73",
+      "count": 2
+    }
+  ]
+}
