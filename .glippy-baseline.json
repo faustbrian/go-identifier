@@ -14,6 +14,13 @@
       "message_key": "nil-field-access",
       "source_fingerprint": "2f604d03217541b8bf0ae4472bf6cb35dc514ffdf311057d6a91600d84ac6a73",
       "count": 2
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "punycode151.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "e72d602ca93711c0bbf744b89c8de8ccc2deacb93875d17522a1aae00aa2e544",
+      "count": 1
     }
   ]
 }
