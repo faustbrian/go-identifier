@@ -4,6 +4,14 @@ All notable changes follow Keep a Changelog and semantic versioning.
 
 ## Unreleased
 
+### Changed
+
+- Run CI with this repository's own `scripts/check.sh` and standard tools
+  pinned in `tools/go.mod`: `go vet`, race-enabled tests, glippy, govulncheck,
+  gosec, gitleaks and apidiff. The repository no longer depends on
+  go-library-tools; `.golib.yaml`, `modules.json`, `packages.json`, the
+  Makefile, the cspell setup and the `.verification` evidence are removed.
+
 ### Added
 
 - Add immutable versioned identity-normalization profiles, bounded input and

@@ -177,11 +177,9 @@ review retains all owned APIs, behavior, algorithm/source pins, and vectors.
 2. Maintainers review the affected decision, source requirement strength,
    public APIs, compatibility and wire effects, executable evidence, and
    changelog record before selecting behavior.
-3. `golib specification check` validates the complete offline register,
-   history, evidence, provenance, and change-control contract.
-4. `golib specification check --online` additionally verifies every current
-   authority digest over bounded public HTTPS retrieval.
-5. The repository conformance gate runs focused family and cross-language
+3. `scripts/check-provenance.sh` verifies the pinned digests of the vendored
+   corpora, vectors and transliteration sources.
+4. The repository conformance gate runs focused family and cross-language
    behavior in local and hosted CI. An unresolved decision blocks release.
 
 No unresolved decision is currently recorded. New ambiguities or peer
