@@ -32,7 +32,6 @@ certify every current main revision or a deployed application.
 ## Maintainer, specification, and evidence references
 
 - [Performance](performance.md).
-- [Source documentation audit](source-documentation-audit.md).
 - [Identifier specification decisions](specification-decisions.md).
 - [Verification](verification.md).
 - [Identifier conformance matrix](../specification/README.md).
