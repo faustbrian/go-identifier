@@ -19,10 +19,8 @@ The direct owned consumers below remain on released v1 until a signed v2 tag,
 clean public module-consumer proof, and separate migration review. They block
 declaring the ecosystem migration complete, not publishing the v2 module:
 
-- `go-correlation` uses Identifier v1.0.0 UUID generation;
-- `go-queue-control-plane` uses Identifier v1.0.0 ULID generation; and
-- `go-library-tools/release/compatibility-consumer` pins Identifier v1.0.0 as
-  its released compatibility boundary.
+- `go-correlation` uses Identifier v1.0.0 UUID generation; and
+- `go-queue-control-plane` uses Identifier v1.0.0 ULID generation.
 
 Those consumers must migrate only after a public v2 release and a separate
 review of each affected runtime or compatibility boundary. Do not add a local

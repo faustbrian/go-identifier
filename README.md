@@ -1,7 +1,6 @@
 # identifier
 
 [![CI](https://github.com/faustbrian/go-identifier/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/faustbrian/go-identifier/actions/workflows/ci.yml)
-[![Documentation](https://img.shields.io/badge/docs-adoption_and_API-blue)](docs/index.md)
 [![Go Reference](https://pkg.go.dev/badge/github.com/faustbrian/go-identifier/v2.svg)](https://pkg.go.dev/github.com/faustbrian/go-identifier/v2)
 [![Release](https://img.shields.io/github/v/release/faustbrian/go-identifier?sort=semver)](https://github.com/faustbrian/go-identifier/releases)
 [![Go](https://img.shields.io/badge/go-1.27.0-00ADD8?logo=go)](https://go.dev/)
@@ -127,22 +126,10 @@ selection remain application persistence concerns.
 - [Changelog](CHANGELOG.md)
 - [License](LICENSE)
 
-For neighboring packages and composition guidance, see the versioned
-[Golib ecosystem index](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/README.md)
-and its
-[Foundations family](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/design-language.md#package-families-and-selection).
-
 ## Development
 
-Start standalone changes with `go test ./...`. With the checksum-pinned public
-verifier declared by `.golib.yaml`, `make check` and `make ci` select bounded
-local checks; `make check-full` preserves explicit full assurance. See
-[contributor verification](CONTRIBUTING.md#verification) for focused 2s fuzzing,
-optional single-package mutation, shared-generator race assertions and relevant
-specification, compatibility and release checks.
-
-Run `make cohesion` to validate the repository's design-language metadata and
-versioned ecosystem navigation.
+Run `scripts/check.sh` for the same checks CI runs. See
+[CONTRIBUTING.md](CONTRIBUTING.md#verification) for details.
 
 ## License
 
