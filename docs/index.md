@@ -25,10 +25,6 @@ certify every current main revision or a deployed application.
 - [Security](security.md).
 - [Threat model](threat-model.md).
 
-## Owned adapters, examples, and harnesses
-
-- [API compatibility baselines](../api/README.md).
-
 ## Maintainer, specification, and evidence references
 
 - [Performance](performance.md).
