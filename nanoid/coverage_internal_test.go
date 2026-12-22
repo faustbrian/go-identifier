@@ -6,7 +6,7 @@ import (
 	"errors"
 	"testing"
 
-	identifier "github.com/faustbrian/go-identifier/v2"
+	identifier "github.com/faustbrian/go-identifier/v3"
 )
 
 type repeatingReader byte

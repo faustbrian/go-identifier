@@ -2,6 +2,34 @@
 
 All notable changes follow Keep a Changelog and semantic versioning.
 
+## Unreleased
+
+### Removed
+
+- **Breaking:** Remove `uuid.ID.ScanUUID` and `uuid.ID.UUIDValue`, deprecated
+  in 2.2.0. The root module no longer requires pgx, so importing
+  `github.com/faustbrian/go-identifier/v3/uuid` adds no pgx to a consumer's
+  module graph.
+
+### Changed
+
+- **Breaking:** The module path is now `github.com/faustbrian/go-identifier/v3`,
+  and the pgx module is now `github.com/faustbrian/go-identifier/uuid/pgxuuid/v3`.
+- pgx reads and writes `uuid.ID` through `Scan` and `Value`. The zero ID is
+  still SQL `NULL`, and reads still reject an unsupported version or variant
+  without replacing the target. The PostgreSQL compatibility tests moved to the
+  `uuid/pgxuuid` module with the pgx dependency.
+
+### Migration
+
+- Change `github.com/faustbrian/go-identifier/v2` imports to
+  `github.com/faustbrian/go-identifier/v3` and require the v3 module. Code that
+  only passes `uuid.ID` values or `*uuid.ID` targets to pgx needs no other
+  change. Callers of the removed methods import
+  `github.com/faustbrian/go-identifier/uuid/pgxuuid/v3` and replace
+  `id.ScanUUID(v)` with `(*pgxuuid.ID)(&id).ScanUUID(v)` and `id.UUIDValue()`
+  with `pgxuuid.ID(id).UUIDValue()`. See `docs/migration.md`.
+
 ## 2.2.0 - 2026-12-22
 
 ### Added

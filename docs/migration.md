@@ -3,6 +3,33 @@
 [Documentation map](index.md) · [Repository README](../README.md)
 [Next: API map](api.md)
 
+## V3 removes the uuid.ID pgx methods
+
+Version 3 removes `uuid.ID.ScanUUID` and `uuid.ID.UUIDValue`, which v2.2.0
+deprecated. Their `pgtype.UUID` signatures required pgx in the module graph of
+every go-identifier consumer; v3's root module no longer requires pgx.
+
+1. Change imports from `github.com/faustbrian/go-identifier/v2` to
+   `github.com/faustbrian/go-identifier/v3`, including subpackages such as
+   `/v3/uuid`, and require the v3 module.
+2. Code that only passes `uuid.ID` values or `*uuid.ID` targets to pgx needs
+   no other change. pgx now uses `Value` and `Scan`: the zero ID is still SQL
+   `NULL`, and reads still reject an unsupported version or variant without
+   replacing the target.
+3. Code that calls the removed methods imports
+   `github.com/faustbrian/go-identifier/uuid/pgxuuid/v3` and replaces
+   `id.ScanUUID(v)` with `(*pgxuuid.ID)(&id).ScanUUID(v)` and
+   `id.UUIDValue()` with `pgxuuid.ID(id).UUIDValue()`. Code already on
+   `uuid/pgxuuid/v2` changes that import to `uuid/pgxuuid/v3`.
+4. Code that uses `uuid.ID` through pgx's `pgtype.UUIDScanner` or
+   `pgtype.UUIDValuer` interfaces converts to `pgxuuid.ID`, because v3's
+   `uuid.ID` no longer implements them.
+5. v2's and v3's `uuid.ID` are distinct types. Where both versions meet,
+   convert with `uuid.ID(v2value)`; both are 16-byte arrays.
+6. pgx's binary writes of a plain `uuid.ID` now go through `Value` and a
+   re-parse of the canonical text, and put the same 16 bytes on the wire as
+   v2's `UUIDValue`.
+
 ## V2 diagnostic redaction
 
 Version 2's error and test-diagnostic surfaces redact

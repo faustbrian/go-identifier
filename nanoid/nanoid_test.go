@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	identifier "github.com/faustbrian/go-identifier/v2"
-	identifiernanoid "github.com/faustbrian/go-identifier/v2/nanoid"
+	identifier "github.com/faustbrian/go-identifier/v3"
+	identifiernanoid "github.com/faustbrian/go-identifier/v3/nanoid"
 )
 
 type failingReader struct{}

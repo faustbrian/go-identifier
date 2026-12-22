@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	identifier "github.com/faustbrian/go-identifier/v2"
-	identifiertypeid "github.com/faustbrian/go-identifier/v2/typeid"
-	identifieruuid "github.com/faustbrian/go-identifier/v2/uuid"
+	identifier "github.com/faustbrian/go-identifier/v3"
+	identifiertypeid "github.com/faustbrian/go-identifier/v3/typeid"
+	identifieruuid "github.com/faustbrian/go-identifier/v3/uuid"
 )
 
 func TestOfficialVectorsRoundTrip(t *testing.T) {

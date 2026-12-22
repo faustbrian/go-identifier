@@ -21,7 +21,7 @@ import (
 	"sync"
 	"time"
 
-	identifier "github.com/faustbrian/go-identifier/v2"
+	identifier "github.com/faustbrian/go-identifier/v3"
 	oklogulid "github.com/oklog/ulid/v2"
 )
 

@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	identifier "github.com/faustbrian/go-identifier/v2"
-	identifierulid "github.com/faustbrian/go-identifier/v2/ulid"
+	identifier "github.com/faustbrian/go-identifier/v3"
+	identifierulid "github.com/faustbrian/go-identifier/v3/ulid"
 	oklogulid "github.com/oklog/ulid/v2"
 )
 

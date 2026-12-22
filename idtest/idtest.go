@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	identifier "github.com/faustbrian/go-identifier/v2"
+	identifier "github.com/faustbrian/go-identifier/v3"
 )
 
 // Clock is a concurrency-safe deterministic clock. Its zero value reports

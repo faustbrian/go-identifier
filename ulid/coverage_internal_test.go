@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	identifier "github.com/faustbrian/go-identifier/v2"
+	identifier "github.com/faustbrian/go-identifier/v3"
 )
 
 func TestRemainingULIDBoundaries(t *testing.T) {

@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	identifier "github.com/faustbrian/go-identifier/v2"
-	identifierksuid "github.com/faustbrian/go-identifier/v2/ksuid"
+	identifier "github.com/faustbrian/go-identifier/v3"
+	identifierksuid "github.com/faustbrian/go-identifier/v3/ksuid"
 	segmentksuid "github.com/segmentio/ksuid"
 )
 

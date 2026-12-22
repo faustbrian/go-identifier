@@ -7,8 +7,7 @@ import (
 	"testing"
 	"time"
 
-	identifier "github.com/faustbrian/go-identifier/v2"
-	"github.com/jackc/pgx/v5/pgtype"
+	identifier "github.com/faustbrian/go-identifier/v3"
 )
 
 func TestRemainingUUIDBoundaries(t *testing.T) {
@@ -33,12 +32,6 @@ func TestRemainingUUIDBoundaries(t *testing.T) {
 	bad := make([]byte, 16)
 	if err := zero.UnmarshalBinary(bad); !errors.Is(err, identifier.ErrInvalid) {
 		t.Fatalf("invalid binary error = %v", err)
-	}
-	if err := zero.ScanUUID(pgtype.UUID{Bytes: [16]byte{}, Valid: true}); err == nil {
-		t.Fatal("invalid PostgreSQL UUID must fail")
-	}
-	if value, err := zero.UUIDValue(); err != nil || value.Valid {
-		t.Fatalf("zero UUIDValue = %+v, %v", value, err)
 	}
 
 	v6 := ID{0x1e, 0x1d, 0x07, 0xde, 0xc6, 0x20, 0x6c, 0x00, 0x80, 0x00}

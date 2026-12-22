@@ -3,7 +3,7 @@ package identifier_test
 import (
 	"fmt"
 
-	identifier "github.com/faustbrian/go-identifier/v2"
+	identifier "github.com/faustbrian/go-identifier/v3"
 )
 
 func ExampleNormalize() {

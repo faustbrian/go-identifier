@@ -7,9 +7,9 @@ import (
 	"errors"
 	"testing"
 
-	identifier "github.com/faustbrian/go-identifier/v2"
-	"github.com/faustbrian/go-identifier/v2/uuid"
-	"github.com/faustbrian/go-identifier/uuid/pgxuuid/v2"
+	identifier "github.com/faustbrian/go-identifier/v3"
+	"github.com/faustbrian/go-identifier/v3/uuid"
+	"github.com/faustbrian/go-identifier/uuid/pgxuuid/v3"
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
@@ -104,7 +104,7 @@ func TestIDRejectsUnsupportedVersionThroughPgxWithoutReplacingTarget(t *testing.
 	}
 }
 
-func TestIDMethodsMatchTheDeprecatedUUIDMethods(t *testing.T) {
+func TestIDScanUUIDAndUUIDValue(t *testing.T) {
 	original := parsed(t)
 
 	value, err := pgxuuid.ID(original).UUIDValue()

@@ -2,15 +2,15 @@
 // go-identifier UUIDs. It is a separate module so that importing the uuid
 // package does not add pgx to a consumer's module graph.
 //
-// Code that only passes uuid.ID values or *uuid.ID targets to pgx needs no
-// change. In go-identifier v2, pgx reads them through the deprecated
-// uuid.ID.ScanUUID; after v3 it reads through uuid.ID.Scan. Both reject an
-// unsupported version or variant. Callers of the deprecated ScanUUID and
-// UUIDValue methods convert to ID instead.
+// Code that only passes uuid.ID values or *uuid.ID targets to pgx does not
+// need this package: pgx reads and writes them through uuid.ID.Scan and
+// uuid.ID.Value, which reject an unsupported version or variant. Use ID where
+// code calls ScanUUID or UUIDValue directly, which go-identifier v2's uuid.ID
+// offered and v3 removed.
 package pgxuuid
 
 import (
-	"github.com/faustbrian/go-identifier/v2/uuid"
+	"github.com/faustbrian/go-identifier/v3/uuid"
 	"github.com/jackc/pgx/v5/pgtype"
 )
 

@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	identifier "github.com/faustbrian/go-identifier/v2"
-	"github.com/faustbrian/go-identifier/v2/idtest"
-	identifieruuid "github.com/faustbrian/go-identifier/v2/uuid"
+	identifier "github.com/faustbrian/go-identifier/v3"
+	"github.com/faustbrian/go-identifier/v3/idtest"
+	identifieruuid "github.com/faustbrian/go-identifier/v3/uuid"
 )
 
 func TestClockSupportsDeterministicConcurrentSafeControl(t *testing.T) {

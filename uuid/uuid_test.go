@@ -9,9 +9,8 @@ import (
 	"testing"
 	"time"
 
-	identifier "github.com/faustbrian/go-identifier/v2"
-	identifieruuid "github.com/faustbrian/go-identifier/v2/uuid"
-	"github.com/jackc/pgx/v5/pgtype"
+	identifier "github.com/faustbrian/go-identifier/v3"
+	identifieruuid "github.com/faustbrian/go-identifier/v3/uuid"
 )
 
 type clockSequence struct {
@@ -235,14 +234,6 @@ func TestUUIDSerializationAndDatabaseRoundTrips(t *testing.T) {
 		}
 	}
 
-	pgValue, err := original.UUIDValue()
-	if err != nil || !pgValue.Valid || pgValue.Bytes != original.Bytes() {
-		t.Fatalf("UUIDValue() = %+v, %v", pgValue, err)
-	}
-	var fromPG identifieruuid.ID
-	if err := fromPG.ScanUUID(pgtype.UUID{Bytes: original.Bytes(), Valid: true}); err != nil || fromPG != original {
-		t.Fatalf("PostgreSQL round trip = %s, %v", fromPG, err)
-	}
 }
 
 func TestUUIDDecodersRejectBadTypesAndLengths(t *testing.T) {
@@ -262,9 +253,6 @@ func TestUUIDDecodersRejectBadTypesAndLengths(t *testing.T) {
 
 	if err := id.Scan(nil); err != nil || !id.IsZero() {
 		t.Fatalf("Scan(nil) = %s, %v", id, err)
-	}
-	if err := id.ScanUUID(pgtype.UUID{}); err != nil || !id.IsZero() {
-		t.Fatalf("ScanUUID(NULL) = %s, %v", id, err)
 	}
 	value, err := id.Value()
 	if err != nil || value != nil {

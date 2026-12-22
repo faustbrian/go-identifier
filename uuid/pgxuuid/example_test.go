@@ -3,11 +3,11 @@ package pgxuuid_test
 import (
 	"fmt"
 
-	"github.com/faustbrian/go-identifier/v2/uuid"
-	"github.com/faustbrian/go-identifier/uuid/pgxuuid/v2"
+	"github.com/faustbrian/go-identifier/v3/uuid"
+	"github.com/faustbrian/go-identifier/uuid/pgxuuid/v3"
 )
 
-// Replace the deprecated uuid.ID pgx methods with conversions to ID.
+// Convert a uuid.ID to ID to call pgx's UUIDScanner and UUIDValuer methods.
 func ExampleID() {
 	id, err := uuid.Parse("017f22e2-79b0-7cc3-98c4-dc0c0c07398f")
 	if err != nil {
