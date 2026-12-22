@@ -6,19 +6,25 @@ All notable changes follow Keep a Changelog and semantic versioning.
 
 ### Added
 
-- Add the `github.com/faustbrian/go-identifier/uuid/pgxuuid/v2` module.
-  `pgxuuid.ID` implements pgx's `UUIDScanner` and `UUIDValuer`, and
-  `pgxuuid.Register(typeMap)` applies them to `uuid.ID` values and targets in
-  a pgx type map. It keeps native binary UUID encoding, SQL `NULL` and
-  version/variant validation.
+- Add the `github.com/faustbrian/go-identifier/uuid/pgxuuid/v2` module,
+  installed with its own `go get`. `pgxuuid.ID` implements pgx's
+  `UUIDScanner` and `UUIDValuer` with SQL `NULL` and version/variant
+  validation. `pgxuuid.Register(typeMap)` encodes `uuid.ID` query arguments
+  through it. While v2's `uuid.ID` keeps its own pgx methods, Register has no
+  effect; after v3 it keeps binary encoding. Reads into `*uuid.ID` always go
+  through `uuid.ID.Scan`.
 
 ### Deprecated
 
-- Deprecate `uuid.ID.ScanUUID` and `uuid.ID.UUIDValue`. Their `pgtype`
-  signatures put pgx in the module graph of every `uuid` consumer. Import
-  `github.com/faustbrian/go-identifier/uuid/pgxuuid/v2` instead; v3 removes
-  the methods and the root module's pgx requirement. Without them pgx still
-  reads and writes `uuid.ID` through `Scan` and `Value`.
+- Deprecate `uuid.ID.ScanUUID` and `uuid.ID.UUIDValue`; v3 removes them so
+  that the `uuid` package no longer puts pgx in a consumer's module graph.
+  Code that only passes `uuid.ID` values or `*uuid.ID` targets to pgx needs no
+  change: pgx then uses `Scan` and `Value`. Direct callers import
+  `github.com/faustbrian/go-identifier/uuid/pgxuuid/v2` and replace
+  `id.ScanUUID(v)` with `(*pgxuuid.ID)(&id).ScanUUID(v)` and
+  `id.UUIDValue()` with `pgxuuid.ID(id).UUIDValue()`. Calling
+  `pgxuuid.Register(conn.TypeMap())` in `pgxpool.Config.AfterConnect` is
+  optional and keeps binary encoding after v3.
 
 ### Changed
 

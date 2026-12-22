@@ -40,6 +40,10 @@ The root module is `github.com/faustbrian/go-identifier/v2` (stable).
 It requires Go 1.27.0. Pin the published `v2.0.2` root tag
 with `go get github.com/faustbrian/go-identifier/v2@v2.0.2`.
 Root subpackages share this module; they need no separate installation.
+Native pgx UUID support is the separate
+`github.com/faustbrian/go-identifier/uuid/pgxuuid/v2` module, installed with
+its own `go get github.com/faustbrian/go-identifier/uuid/pgxuuid/v2`; see its
+`ExampleRegister`.
 
 Start with the [documentation map](docs/index.md) for package selection,
 examples, operational constraints, and contributor references.

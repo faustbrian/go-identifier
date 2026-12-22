@@ -2,10 +2,11 @@
 // codec. It is a separate module so that importing the uuid package does not
 // add pgx to a consumer's module graph.
 //
-// Call Register on a connection's type map, for example from
-// pgxpool.Config.AfterConnect, to encode uuid.ID values and scan into *uuid.ID
-// targets through pgx's binary UUID format. Without Register, pgx still reads
-// and writes uuid.ID through its database/sql Scan and Value methods.
+// Convert a uuid.ID to ID to use pgx's UUIDScanner and UUIDValuer directly.
+// Register optionally makes a pgx type map encode uuid.ID query arguments
+// through ID. Reads into *uuid.ID always go through uuid.ID.Scan, because pgx
+// prefers a target's sql.Scanner over wrapped scan plans. Scan rejects an
+// unsupported version or variant just as ID.ScanUUID does.
 package pgxuuid
 
 import (
@@ -46,17 +47,22 @@ func (id ID) UUIDValue() (pgtype.UUID, error) {
 	return pgtype.UUID{Bytes: value.Bytes(), Valid: true}, nil
 }
 
-// Register makes typeMap encode uuid.ID values and scan into *uuid.ID targets
-// through ID. It prepends its plans, so call it once per type map before the
-// map is shared between goroutines.
+// Register makes typeMap encode uuid.ID values through ID, keeping pgx's
+// 16-byte binary UUID format and SQL NULL for an unassigned ID. It only affects
+// encoding; reads always use uuid.ID.Scan.
+//
+// While the go-identifier v2 uuid.ID still has its deprecated ScanUUID and
+// UUIDValue methods, pgx selects those first and Register has no effect. Once
+// v3 removes them, Register keeps binary encoding instead of pgx falling back to
+// the canonical text that uuid.ID.Value returns. Calling it is optional, for
+// example from pgxpool.Config.AfterConnect.
+//
+// Call Register once per type map before first use. It prepends a wrap plan but
+// does not clear plans the map has already memoized for uuid.ID.
 func Register(typeMap *pgtype.Map) {
 	typeMap.TryWrapEncodePlanFuncs = append(
 		[]pgtype.TryWrapEncodePlanFunc{tryWrapEncodePlan},
 		typeMap.TryWrapEncodePlanFuncs...,
-	)
-	typeMap.TryWrapScanPlanFuncs = append(
-		[]pgtype.TryWrapScanPlanFunc{tryWrapScanPlan},
-		typeMap.TryWrapScanPlanFuncs...,
 	)
 }
 
@@ -76,22 +82,4 @@ func (plan *encodePlan) SetNext(next pgtype.EncodePlan) { plan.next = next }
 
 func (plan *encodePlan) Encode(value any, buf []byte) ([]byte, error) {
 	return plan.next.Encode(ID(value.(uuid.ID)), buf)
-}
-
-func tryWrapScanPlan(target any) (pgtype.WrappedScanPlanNextSetter, any, bool) {
-	if id, ok := target.(*uuid.ID); ok {
-		return &scanPlan{}, (*ID)(id), true
-	}
-
-	return nil, nil, false
-}
-
-type scanPlan struct {
-	next pgtype.ScanPlan
-}
-
-func (plan *scanPlan) SetNext(next pgtype.ScanPlan) { plan.next = next }
-
-func (plan *scanPlan) Scan(src []byte, target any) error {
-	return plan.next.Scan(src, (*ID)(target.(*uuid.ID)))
 }
