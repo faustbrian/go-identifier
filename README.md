@@ -37,8 +37,8 @@ entropy through `idtest`.
 ## Adoption entry points
 
 The root module is `github.com/faustbrian/go-identifier/v2` (stable).
-It requires Go 1.27.0. Pin the published `v2.0.2` root tag
-with `go get github.com/faustbrian/go-identifier/v2@v2.0.2`.
+It requires Go 1.27.0. Pin the published `v2.2.0` root tag
+with `go get github.com/faustbrian/go-identifier/v2@v2.2.0`.
 Root subpackages share this module; they need no separate installation.
 Native pgx UUID support is the separate
 `github.com/faustbrian/go-identifier/uuid/pgxuuid/v2` module, installed with
