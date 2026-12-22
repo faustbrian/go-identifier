@@ -3,7 +3,7 @@ module github.com/faustbrian/go-identifier/uuid/pgxuuid/v3
 go 1.27.0
 
 require (
-	github.com/faustbrian/go-identifier/v3 v3.0.0-20261222081002-7b5386b2f6f5
+	github.com/faustbrian/go-identifier/v3 v3.0.0-20261222081111-f5517d24adce
 	github.com/jackc/pgx/v5 v5.13.0
 )
 

@@ -5,8 +5,8 @@
 
 The repository-specific, versioned [threat model](threat-model.md) inventories
 assets, trust boundaries, attacker-controlled inputs, controls, and accepted
-risks for the v2 source. Released v1 retains its published
-diagnostic behavior. This page provides the corresponding adoption guidance.
+risks for the v3 source. Released v2 and v1 retain their published
+behavior. This page provides the corresponding adoption guidance.
 
 Default randomness comes from `crypto/rand.Reader`. Supplying another reader
 transfers responsibility for independence, unpredictability, concurrency, and

@@ -1,7 +1,7 @@
 github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
 github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
-github.com/faustbrian/go-identifier/v3 v3.0.0-20261222081002-7b5386b2f6f5 h1:FpHl3XOGJ00CAiTg3HQBd680pd6y4REp+5PY1g5ORIY=
-github.com/faustbrian/go-identifier/v3 v3.0.0-20261222081002-7b5386b2f6f5/go.mod h1:RBaDohcx8QMahRc2MLKDsrfI4STL5YvrYeJ4nFGpwZ0=
+github.com/faustbrian/go-identifier/v3 v3.0.0-20261222081111-f5517d24adce h1:O/LOqeqwGBnIwXvW4/mK3Z+qmEVXQaQbf9POyCzSqGA=
+github.com/faustbrian/go-identifier/v3 v3.0.0-20261222081111-f5517d24adce/go.mod h1:RBaDohcx8QMahRc2MLKDsrfI4STL5YvrYeJ4nFGpwZ0=
 github.com/gofrs/uuid/v5 v5.5.1 h1:z1Ce19/JwNidXpy3tOQc3241lnJLKdKyq/xlNvlD4Ng=
 github.com/gofrs/uuid/v5 v5.5.1/go.mod h1:bbAA98EoIlxyRHIVg6ektCSsZ5n8mSbwgEhvhMYlZgg=
 github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=

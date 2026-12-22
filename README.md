@@ -59,7 +59,8 @@ Install the v3 module:
 go get github.com/faustbrian/go-identifier/v3@latest
 ```
 
-Existing consumers may remain on the released v1 module until they migrate.
+Consumers of the released v2 or v1 module stay on it until they migrate; see
+the [v3 migration note](docs/migration.md).
 
 ## Choose a family
 
@@ -96,7 +97,7 @@ func main() {
 }
 ```
 
-This v2 flow is kept executable by the package-level
+This v3 flow is kept executable by the package-level
 [`Example`](example_test.go). See the [API map](docs/api.md) for the UUID,
 ULID, TypeID, KSUID, NanoID, slug, typed-ID, and test-helper entry points.
 

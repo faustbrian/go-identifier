@@ -21,6 +21,14 @@ every go-identifier consumer; v3's root module no longer requires pgx.
    `id.ScanUUID(v)` with `(*pgxuuid.ID)(&id).ScanUUID(v)` and
    `id.UUIDValue()` with `pgxuuid.ID(id).UUIDValue()`. Code already on
    `uuid/pgxuuid/v2` changes that import to `uuid/pgxuuid/v3`.
+4. Code that uses `uuid.ID` through pgx's `pgtype.UUIDScanner` or
+   `pgtype.UUIDValuer` interfaces converts to `pgxuuid.ID`, because v3's
+   `uuid.ID` no longer implements them.
+5. v2's and v3's `uuid.ID` are distinct types. Where both versions meet,
+   convert with `uuid.ID(v2value)`; both are 16-byte arrays.
+6. pgx's binary writes of a plain `uuid.ID` now go through `Value` and a
+   re-parse of the canonical text, and put the same 16 bytes on the wire as
+   v2's `UUIDValue`.
 
 ## V2 diagnostic redaction
 
