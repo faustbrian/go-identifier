@@ -5,8 +5,10 @@
 
 Use PostgreSQL `uuid` for UUID values. UUIDv7 generally improves B-tree page
 locality over UUIDv4, but the timestamp prefix exposes creation time and does
-not make the value globally sequential. The `uuid.ID` pgx methods preserve
-native binary values and SQL `NULL`.
+not make the value globally sequential. pgx writes `uuid.ID` as 16-byte binary
+or SQL `NULL` and reads it with version and variant validation, through the
+deprecated `ScanUUID` and `UUIDValue` methods in v2 and through `Scan` and
+`Value` after v3.
 
 Store ULID as `char(26)` or a binary 16-byte value only after choosing one
 representation for every reader. A binary migration changes collation and
