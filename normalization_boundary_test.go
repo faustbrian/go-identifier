@@ -10,7 +10,7 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	identifier "github.com/faustbrian/go-identifier/v2"
+	identifier "github.com/faustbrian/go-identifier/v3"
 )
 
 func TestIdentityProfileAndReferenceBounds(t *testing.T) {

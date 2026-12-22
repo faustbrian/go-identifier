@@ -1,7 +1,7 @@
 # identifier
 
 [![CI](https://github.com/faustbrian/go-identifier/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/faustbrian/go-identifier/actions/workflows/ci.yml)
-[![Go Reference](https://pkg.go.dev/badge/github.com/faustbrian/go-identifier/v2.svg)](https://pkg.go.dev/github.com/faustbrian/go-identifier/v2)
+[![Go Reference](https://pkg.go.dev/badge/github.com/faustbrian/go-identifier/v3.svg)](https://pkg.go.dev/github.com/faustbrian/go-identifier/v3)
 [![Release](https://img.shields.io/github/v/release/faustbrian/go-identifier?sort=semver)](https://github.com/faustbrian/go-identifier/releases)
 [![Go](https://img.shields.io/badge/go-1.27.0-00ADD8?logo=go)](https://go.dev/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -18,13 +18,15 @@ explicit immutable profiles bind canonical bytes to a policy ID and version,
 using fixed Unicode 15.1.0 data rather than the host Go toolchain's tables.
 These values do not prove account ownership or authorization.
 
-The published v2 module is `github.com/faustbrian/go-identifier/v2`.
-The published v1.0.0 module remains separate; its diagnostic behavior is
-unchanged. Migrate imports and the module dependency explicitly when adopting
-v2. Do not use a local `replace` directive to consume this source as v1.
+The v3 module is `github.com/faustbrian/go-identifier/v3`. It removes the
+`uuid.ID` pgx methods so that the `uuid` package no longer brings pgx into a
+consumer's module graph; see the [v3 migration note](docs/migration.md).
+The published v2 and v1 modules remain separate. Migrate imports and the
+module dependency explicitly when adopting v3. Do not use a local `replace`
+directive to consume this source as an earlier major version.
 
-The v2 module requires Go 1.27.0; published v1.0.0 requires Go 1.26.6.
-Both major versions follow semantic versioning. Identifier
+The v3 module requires Go 1.27.0; published v1.0.0 requires Go 1.26.6.
+Every major version follows semantic versioning. Identifier
 values are stateless and copied by assignment. UUID's public array can be
 mutated by its caller; outbound encoding assumes an assigned, valid value.
 Generator instances own their synchronization and, for sortable families,
@@ -36,13 +38,14 @@ entropy through `idtest`.
 
 ## Adoption entry points
 
-The root module is `github.com/faustbrian/go-identifier/v2` (stable).
-It requires Go 1.27.0. Pin the published `v2.2.0` root tag
-with `go get github.com/faustbrian/go-identifier/v2@v2.2.0`.
+The root module is `github.com/faustbrian/go-identifier/v3` (stable).
+It requires Go 1.27.0. Install it with
+`go get github.com/faustbrian/go-identifier/v3@latest`.
 Root subpackages share this module; they need no separate installation.
-Native pgx UUID support is the separate
-`github.com/faustbrian/go-identifier/uuid/pgxuuid/v2` module, installed with
-its own `go get github.com/faustbrian/go-identifier/uuid/pgxuuid/v2`; see its
+pgx reads and writes `uuid.ID` through `Scan` and `Value` without extra code.
+pgx's native `UUIDScanner` and `UUIDValuer` for `uuid.ID` are in the separate
+`github.com/faustbrian/go-identifier/uuid/pgxuuid/v3` module, installed with
+its own `go get github.com/faustbrian/go-identifier/uuid/pgxuuid/v3`; see its
 `ExampleID`.
 
 Start with the [documentation map](docs/index.md) for package selection,
@@ -50,10 +53,10 @@ examples, operational constraints, and contributor references.
 
 ## Install
 
-Install the published v2 module:
+Install the v3 module:
 
 ```sh
-go get github.com/faustbrian/go-identifier/v2@v2.0.0
+go get github.com/faustbrian/go-identifier/v3@latest
 ```
 
 Existing consumers may remain on the released v1 module until they migrate.
@@ -80,7 +83,7 @@ package main
 import (
     "fmt"
 
-    "github.com/faustbrian/go-identifier/v2/uuid"
+    "github.com/faustbrian/go-identifier/v3/uuid"
 )
 
 func main() {

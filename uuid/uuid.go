@@ -1,9 +1,11 @@
 // Package uuid implements the RFC 9562 UUID profile with strict lowercase
 // parsing and explicitly owned UUIDv4 and monotonic UUIDv7 generation.
-// Start with Parse, NewV4Generator, or NewV7Generator. SQL and pgx UUID codecs
-// require no running database; the package introduces no cgo or background work.
-// Native pgx UUID support lives in the separate
-// github.com/faustbrian/go-identifier/uuid/pgxuuid/v2 module.
+// Start with Parse, NewV4Generator, or NewV7Generator. ID implements
+// sql.Scanner and driver.Valuer, which pgx also uses for PostgreSQL uuid
+// columns, so the package needs no pgx dependency. The separate
+// github.com/faustbrian/go-identifier/uuid/pgxuuid/v3 module provides pgx's
+// native UUIDScanner and UUIDValuer. The package introduces no cgo or
+// background work.
 //
 // UUIDs are public identifiers, not credentials. Time-bearing UUIDs expose
 // timestamps, and per-generator monotonicity is not distributed uniqueness.
@@ -24,8 +26,7 @@ import (
 	"sync"
 	"time"
 
-	identifier "github.com/faustbrian/go-identifier/v2"
-	"github.com/jackc/pgx/v5/pgtype"
+	identifier "github.com/faustbrian/go-identifier/v3"
 )
 
 const (
@@ -292,47 +293,6 @@ func (id *ID) Scan(src any) error {
 	default:
 		return fmt.Errorf("%w: unsupported UUID scan source", identifier.ErrInvalid)
 	}
-}
-
-// ScanUUID clears id for a pgx NULL; otherwise it validates and copies bytes.
-// Invalid version/variant wraps identifier.ErrInvalid without replacing id.
-//
-// Deprecated: Its pgtype signature keeps pgx in the module graph of every uuid
-// consumer, and v3 removes it. Code that only passes *ID to pgx needs no
-// change: pgx reads through this method in v2 and through Scan after v3, and
-// both reject an unsupported version or variant. Direct callers import
-// github.com/faustbrian/go-identifier/uuid/pgxuuid/v2 and call
-// (*pgxuuid.ID)(&id).ScanUUID(value) instead.
-func (id *ID) ScanUUID(value pgtype.UUID) error {
-	if !value.Valid {
-		*id = ID{}
-
-		return nil
-	}
-
-	parsed, err := FromBytes(value.Bytes)
-	if err != nil {
-		return err
-	}
-	*id = parsed
-
-	return nil
-}
-
-// UUIDValue returns copied bytes for pgx, or an invalid pgtype.UUID (SQL NULL)
-// when unassigned. It does not revalidate a caller-mutated array.
-//
-// Deprecated: Its pgtype signature keeps pgx in the module graph of every uuid
-// consumer, and v3 removes it. Code that only passes ID to pgx needs no
-// change: pgx encodes through this method in v2 and through Value after v3.
-// Direct callers import github.com/faustbrian/go-identifier/uuid/pgxuuid/v2
-// and call pgxuuid.ID(id).UUIDValue() instead.
-func (id ID) UUIDValue() (pgtype.UUID, error) {
-	if id.IsZero() {
-		return pgtype.UUID{}, nil
-	}
-
-	return pgtype.UUID{Bytes: id.Bytes(), Valid: true}, nil
 }
 
 // V4Generator generates UUIDv4 values and is safe for concurrent New calls when

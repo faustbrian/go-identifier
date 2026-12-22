@@ -3,9 +3,9 @@ package identifier_test
 import (
 	"testing"
 
-	identifierksuid "github.com/faustbrian/go-identifier/v2/ksuid"
-	identifierulid "github.com/faustbrian/go-identifier/v2/ulid"
-	identifieruuid "github.com/faustbrian/go-identifier/v2/uuid"
+	identifierksuid "github.com/faustbrian/go-identifier/v3/ksuid"
+	identifierulid "github.com/faustbrian/go-identifier/v3/ulid"
+	identifieruuid "github.com/faustbrian/go-identifier/v3/uuid"
 )
 
 func TestReturnedBinaryRepresentationsNeverAliasIdentifiers(t *testing.T) {

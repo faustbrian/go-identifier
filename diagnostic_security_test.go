@@ -7,12 +7,12 @@ import (
 	"testing"
 	"time"
 
-	identifier "github.com/faustbrian/go-identifier/v2"
-	identifierksuid "github.com/faustbrian/go-identifier/v2/ksuid"
-	identifiernanoid "github.com/faustbrian/go-identifier/v2/nanoid"
-	identifiertypeid "github.com/faustbrian/go-identifier/v2/typeid"
-	identifierulid "github.com/faustbrian/go-identifier/v2/ulid"
-	identifieruuid "github.com/faustbrian/go-identifier/v2/uuid"
+	identifier "github.com/faustbrian/go-identifier/v3"
+	identifierksuid "github.com/faustbrian/go-identifier/v3/ksuid"
+	identifiernanoid "github.com/faustbrian/go-identifier/v3/nanoid"
+	identifiertypeid "github.com/faustbrian/go-identifier/v3/typeid"
+	identifierulid "github.com/faustbrian/go-identifier/v3/ulid"
+	identifieruuid "github.com/faustbrian/go-identifier/v3/uuid"
 )
 
 const hostileDiagnostic = "customer@example.com/secret-token"

@@ -4,7 +4,7 @@
 [Next: Documentation map](index.md)
 
 The current source targets
-[`github.com/faustbrian/go-identifier/v2`](https://pkg.go.dev/github.com/faustbrian/go-identifier/v2).
+[`github.com/faustbrian/go-identifier/v3`](https://pkg.go.dev/github.com/faustbrian/go-identifier/v3).
 The released v1 module remains a separate import path and compatibility contract.
 
 ## Getting started

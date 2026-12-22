@@ -4,9 +4,9 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/faustbrian/go-identifier/v2/idtest"
-	identifiernanoid "github.com/faustbrian/go-identifier/v2/nanoid"
-	identifieruuid "github.com/faustbrian/go-identifier/v2/uuid"
+	"github.com/faustbrian/go-identifier/v3/idtest"
+	identifiernanoid "github.com/faustbrian/go-identifier/v3/nanoid"
+	identifieruuid "github.com/faustbrian/go-identifier/v3/uuid"
 )
 
 type cyclingByteReader struct {

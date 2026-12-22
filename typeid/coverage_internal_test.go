@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	identifier "github.com/faustbrian/go-identifier/v2"
-	identifieruuid "github.com/faustbrian/go-identifier/v2/uuid"
+	identifier "github.com/faustbrian/go-identifier/v3"
+	identifieruuid "github.com/faustbrian/go-identifier/v3/uuid"
 )
 
 func TestRemainingTypeIDBoundaries(t *testing.T) {

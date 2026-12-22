@@ -4,7 +4,7 @@
 [Next: API map](api.md)
 
 **Model version:** 1.0
-**Applies to:** `github.com/faustbrian/go-identifier/v2` source
+**Applies to:** `github.com/faustbrian/go-identifier/v3` source
 **Reviewed:** 2026-09-13
 **Owner:** `go-identifier` maintainers
 

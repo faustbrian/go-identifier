@@ -14,14 +14,14 @@ UUID, ULID, and KSUID binary encodings are their raw 16-, 16-, and 20-byte
 representations. TypeID binary encoding is canonical text because the prefix
 is part of the value. NanoID binary encoding is its configured text.
 
-For PostgreSQL UUID columns, pgx reads and writes `uuid.ID` directly: in v2
-through its deprecated `ScanUUID` and `UUIDValue` methods, and after v3 through
-`Scan` and `Value`. Both read paths reject an unsupported version or variant,
-so callers that only pass `uuid.ID` to pgx need no change. The separate
-`github.com/faustbrian/go-identifier/uuid/pgxuuid/v2` module provides
-`pgxuuid.ID`, which implements `pgtype.UUIDScanner` and `pgtype.UUIDValuer` for
-code that called the deprecated methods directly. v3 removes them, so that the
-`uuid` package no longer brings pgx into a consumer's module graph.
+For PostgreSQL UUID columns, pgx reads and writes `uuid.ID` directly through
+`Scan` and `Value`. Reads reject an unsupported version or variant, and the
+zero ID maps to SQL `NULL`. The `uuid` package does not import pgx, so it adds
+nothing to a consumer's module graph. The separate
+`github.com/faustbrian/go-identifier/uuid/pgxuuid/v3` module provides
+`pgxuuid.ID`, which implements `pgtype.UUIDScanner` and `pgtype.UUIDValuer`
+for code that needs those methods, such as callers of v2's removed
+`uuid.ID.ScanUUID` and `uuid.ID.UUIDValue`.
 
 Custom NanoID decoding needs its configuration. Call `nanoid.Prepare(config)`
 before JSON, binary, or SQL decoding; a zero `nanoid.ID` uses the default
