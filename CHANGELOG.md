@@ -2,7 +2,7 @@
 
 All notable changes follow Keep a Changelog and semantic versioning.
 
-## Unreleased
+## 2.2.0 - 2026-12-22
 
 ### Added
 
