@@ -1,6 +1,9 @@
 package pgxuuid_test
 
 import (
+	"bytes"
+	"database/sql"
+	"database/sql/driver"
 	"errors"
 	"testing"
 
@@ -12,16 +15,87 @@ import (
 
 const canonical = "017f22e2-79b0-7cc3-98c4-dc0c0c07398f"
 
-func TestScanIntoIdentifierUUIDRejectsUnsupportedVersionWithoutReplacingTarget(t *testing.T) {
-	original, err := uuid.Parse(canonical)
+var (
+	_ pgtype.UUIDScanner = (*pgxuuid.ID)(nil)
+	_ pgtype.UUIDValuer  = pgxuuid.ID{}
+)
+
+func parsed(t *testing.T) uuid.ID {
+	t.Helper()
+	id, err := uuid.Parse(canonical)
 	if err != nil {
 		t.Fatal(err)
 	}
-	decoded := original
-	typeMap := pgtype.NewMap()
-	pgxuuid.Register(typeMap)
 
-	err = typeMap.Scan(pgtype.UUIDOID, pgtype.BinaryFormatCode, make([]byte, 16), &decoded)
+	return id
+}
+
+// ID has no database/sql methods, so pgx can only reach it through
+// UUIDScanner and UUIDValuer; the round trips below exercise those.
+func TestIDHasOnlyPgxUUIDMethods(t *testing.T) {
+	if _, ok := any(new(pgxuuid.ID)).(sql.Scanner); ok {
+		t.Fatal("*ID must not implement sql.Scanner")
+	}
+	if _, ok := any(pgxuuid.ID{}).(driver.Valuer); ok {
+		t.Fatal("ID must not implement driver.Valuer")
+	}
+}
+
+func TestIDRoundTripsThroughPgxInBothFormats(t *testing.T) {
+	original := parsed(t)
+	originalBytes := original.Bytes()
+	typeMap := pgtype.NewMap()
+
+	for _, test := range []struct {
+		name   string
+		format int16
+		want   []byte
+	}{
+		{"binary", pgtype.BinaryFormatCode, originalBytes[:]},
+		{"text", pgtype.TextFormatCode, []byte(canonical)},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			encoded, err := typeMap.Encode(pgtype.UUIDOID, test.format, pgxuuid.ID(original), nil)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !bytes.Equal(encoded, test.want) {
+				t.Fatalf("encoding = %q, want %q", encoded, test.want)
+			}
+
+			var decoded uuid.ID
+			if err := typeMap.Scan(pgtype.UUIDOID, test.format, encoded, (*pgxuuid.ID)(&decoded)); err != nil {
+				t.Fatal(err)
+			}
+			if decoded != original {
+				t.Fatalf("round trip = %s, want %s", decoded, original)
+			}
+		})
+	}
+}
+
+func TestIDMapsZeroAndNullThroughPgx(t *testing.T) {
+	typeMap := pgtype.NewMap()
+
+	encoded, err := typeMap.Encode(pgtype.UUIDOID, pgtype.BinaryFormatCode, pgxuuid.ID{}, nil)
+	if err != nil || encoded != nil {
+		t.Fatalf("zero encoding = %x, %v; want SQL NULL", encoded, err)
+	}
+
+	decoded := parsed(t)
+	if err := typeMap.Scan(pgtype.UUIDOID, pgtype.BinaryFormatCode, nil, (*pgxuuid.ID)(&decoded)); err != nil {
+		t.Fatal(err)
+	}
+	if !decoded.IsZero() {
+		t.Fatalf("NULL scan = %s, want zero", decoded)
+	}
+}
+
+func TestIDRejectsUnsupportedVersionThroughPgxWithoutReplacingTarget(t *testing.T) {
+	original := parsed(t)
+	decoded := original
+
+	err := pgtype.NewMap().Scan(pgtype.UUIDOID, pgtype.BinaryFormatCode, make([]byte, 16), (*pgxuuid.ID)(&decoded))
 	if !errors.Is(err, identifier.ErrInvalid) {
 		t.Fatalf("invalid UUID scan error = %v", err)
 	}
@@ -30,45 +104,26 @@ func TestScanIntoIdentifierUUIDRejectsUnsupportedVersionWithoutReplacingTarget(t
 	}
 }
 
-func TestIDImplementsPgxUUIDInterfaces(t *testing.T) {
-	original, err := uuid.Parse(canonical)
-	if err != nil {
-		t.Fatal(err)
-	}
+func TestIDMethodsMatchTheDeprecatedUUIDMethods(t *testing.T) {
+	original := parsed(t)
 
-	var scanner pgtype.UUIDScanner = new(pgxuuid.ID)
-	if err := scanner.ScanUUID(pgtype.UUID{Bytes: original.Bytes(), Valid: true}); err != nil {
-		t.Fatal(err)
-	}
-	if got := uuid.ID(*scanner.(*pgxuuid.ID)); got != original {
-		t.Fatalf("ScanUUID = %s", got)
-	}
-
-	var valuer pgtype.UUIDValuer = pgxuuid.ID(original)
-	value, err := valuer.UUIDValue()
+	value, err := pgxuuid.ID(original).UUIDValue()
 	if err != nil || !value.Valid || value.Bytes != original.Bytes() {
 		t.Fatalf("UUIDValue = %+v, %v", value, err)
 	}
-}
-
-func TestIDMapsZeroAndNullAndRejectsInvalidBytes(t *testing.T) {
-	value, err := pgxuuid.ID{}.UUIDValue()
-	if err != nil || value.Valid {
-		t.Fatalf("zero UUIDValue = %+v, %v", value, err)
+	zeroValue, err := pgxuuid.ID{}.UUIDValue()
+	if err != nil || zeroValue.Valid {
+		t.Fatalf("zero UUIDValue = %+v, %v", zeroValue, err)
 	}
 
-	original, err := uuid.Parse(canonical)
-	if err != nil {
-		t.Fatal(err)
+	var scanned uuid.ID
+	if err := (*pgxuuid.ID)(&scanned).ScanUUID(value); err != nil || scanned != original {
+		t.Fatalf("ScanUUID = %s, %v", scanned, err)
 	}
-	id := pgxuuid.ID(original)
-	if err := id.ScanUUID(pgtype.UUID{Bytes: [16]byte{}, Valid: true}); !errors.Is(err, identifier.ErrInvalid) {
-		t.Fatalf("invalid ScanUUID error = %v", err)
+	if err := (*pgxuuid.ID)(&scanned).ScanUUID(pgtype.UUID{Bytes: [16]byte{}, Valid: true}); !errors.Is(err, identifier.ErrInvalid) || scanned != original {
+		t.Fatalf("invalid ScanUUID = %s, %v", scanned, err)
 	}
-	if uuid.ID(id) != original {
-		t.Fatal("invalid ScanUUID replaced the receiver")
-	}
-	if err := id.ScanUUID(pgtype.UUID{}); err != nil || !uuid.ID(id).IsZero() {
-		t.Fatalf("NULL ScanUUID = %s, %v", uuid.ID(id), err)
+	if err := (*pgxuuid.ID)(&scanned).ScanUUID(pgtype.UUID{}); err != nil || !scanned.IsZero() {
+		t.Fatalf("NULL ScanUUID = %s, %v", scanned, err)
 	}
 }

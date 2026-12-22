@@ -17,15 +17,15 @@ See [versioned normalization](normalization.md) for processing order, bounded
 Unicode/IDNA behavior, privacy and collision-aware migration requirements.
 
 `uuid` parses RFC UUID versions 1 through 8, generates v4 and monotonic v7, and
-works with pgx through `Scan` and `Value`. The separate
-`github.com/faustbrian/go-identifier/uuid/pgxuuid/v2` module adds native pgx
-UUID support through `pgxuuid.ID` and `pgxuuid.Register`. `ulid` parses
-consistent uppercase or lowercase text, generates monotonic ULIDs, and exposes
-uppercase and lowercase output. `typeid` validates TypeID prefixes, converts
-canonical UUID text or validated `uuid.ID` values, and generates UUIDv7
-suffixes. `ksuid` implements the Segment codec and a monotonic payload policy.
-`nanoid` validates explicit alphabets and entropy. `slug` exposes the frozen
-`LaravelEnglish` derived-identifier compatibility profile and its
+works with pgx directly. The separate
+`github.com/faustbrian/go-identifier/uuid/pgxuuid/v2` module provides
+`pgxuuid.ID` for code that called the deprecated `uuid.ID` pgx methods. `ulid`
+parses consistent uppercase or lowercase text, generates monotonic ULIDs, and
+exposes uppercase and lowercase output. `typeid` validates TypeID prefixes,
+converts canonical UUID text or validated `uuid.ID` values, and generates
+UUIDv7 suffixes. `ksuid` implements the Segment codec and a monotonic payload
+policy. `nanoid` validates explicit alphabets and entropy. `slug` exposes the
+frozen `LaravelEnglish` derived-identifier compatibility profile and its
 pre-transliteration source limit. `idtest` contains deterministic sources and
 assertions.
 

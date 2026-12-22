@@ -43,7 +43,7 @@ Root subpackages share this module; they need no separate installation.
 Native pgx UUID support is the separate
 `github.com/faustbrian/go-identifier/uuid/pgxuuid/v2` module, installed with
 its own `go get github.com/faustbrian/go-identifier/uuid/pgxuuid/v2`; see its
-`ExampleRegister`.
+`ExampleID`.
 
 Start with the [documentation map](docs/index.md) for package selection,
 examples, operational constraints, and contributor references.

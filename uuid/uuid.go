@@ -299,7 +299,8 @@ func (id *ID) Scan(src any) error {
 //
 // Deprecated: Its pgtype signature keeps pgx in the module graph of every uuid
 // consumer, and v3 removes it. Code that only passes *ID to pgx needs no
-// change, because pgx then scans through Scan. Direct callers import
+// change: pgx reads through this method in v2 and through Scan after v3, and
+// both reject an unsupported version or variant. Direct callers import
 // github.com/faustbrian/go-identifier/uuid/pgxuuid/v2 and call
 // (*pgxuuid.ID)(&id).ScanUUID(value) instead.
 func (id *ID) ScanUUID(value pgtype.UUID) error {
@@ -323,11 +324,9 @@ func (id *ID) ScanUUID(value pgtype.UUID) error {
 //
 // Deprecated: Its pgtype signature keeps pgx in the module graph of every uuid
 // consumer, and v3 removes it. Code that only passes ID to pgx needs no
-// change, because pgx then encodes canonical text through Value. Direct
-// callers import github.com/faustbrian/go-identifier/uuid/pgxuuid/v2 and call
-// pgxuuid.ID(id).UUIDValue() instead. To keep binary encoding after v3,
-// optionally call pgxuuid.Register on the type map, for example in
-// pgxpool.Config.AfterConnect.
+// change: pgx encodes through this method in v2 and through Value after v3.
+// Direct callers import github.com/faustbrian/go-identifier/uuid/pgxuuid/v2
+// and call pgxuuid.ID(id).UUIDValue() instead.
 func (id ID) UUIDValue() (pgtype.UUID, error) {
 	if id.IsZero() {
 		return pgtype.UUID{}, nil
