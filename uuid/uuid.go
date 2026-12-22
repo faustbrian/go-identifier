@@ -2,6 +2,7 @@
 // parsing and explicitly owned UUIDv4 and monotonic UUIDv7 generation.
 // Start with Parse, NewV4Generator, or NewV7Generator. SQL and pgx UUID codecs
 // require no running database; the package introduces no cgo or background work.
+// Native pgx UUID support lives in the uuid/pgxuuid module.
 //
 // UUIDs are public identifiers, not credentials. Time-bearing UUIDs expose
 // timestamps, and per-generator monotonicity is not distributed uniqueness.
@@ -294,6 +295,11 @@ func (id *ID) Scan(src any) error {
 
 // ScanUUID clears id for a pgx NULL; otherwise it validates and copies bytes.
 // Invalid version/variant wraps identifier.ErrInvalid without replacing id.
+//
+// Deprecated: Use pgxuuid.ID or pgxuuid.Register from the
+// github.com/faustbrian/go-identifier/uuid/pgxuuid/v2 module. This method
+// keeps pgx in the module graph of every uuid consumer and is removed in v3;
+// without it pgx still scans through Scan.
 func (id *ID) ScanUUID(value pgtype.UUID) error {
 	if !value.Valid {
 		*id = ID{}
@@ -312,6 +318,11 @@ func (id *ID) ScanUUID(value pgtype.UUID) error {
 
 // UUIDValue returns copied bytes for pgx, or an invalid pgtype.UUID (SQL NULL)
 // when unassigned. It does not revalidate a caller-mutated array.
+//
+// Deprecated: Use pgxuuid.ID or pgxuuid.Register from the
+// github.com/faustbrian/go-identifier/uuid/pgxuuid/v2 module. This method
+// keeps pgx in the module graph of every uuid consumer and is removed in v3;
+// without it pgx still encodes through Value.
 func (id ID) UUIDValue() (pgtype.UUID, error) {
 	if id.IsZero() {
 		return pgtype.UUID{}, nil

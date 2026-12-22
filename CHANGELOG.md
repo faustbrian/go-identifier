@@ -4,6 +4,22 @@ All notable changes follow Keep a Changelog and semantic versioning.
 
 ## Unreleased
 
+### Added
+
+- Add the `github.com/faustbrian/go-identifier/uuid/pgxuuid/v2` module.
+  `pgxuuid.ID` implements pgx's `UUIDScanner` and `UUIDValuer`, and
+  `pgxuuid.Register(typeMap)` applies them to `uuid.ID` values and targets in
+  a pgx type map. It keeps native binary UUID encoding, SQL `NULL` and
+  version/variant validation.
+
+### Deprecated
+
+- Deprecate `uuid.ID.ScanUUID` and `uuid.ID.UUIDValue`. Their `pgtype`
+  signatures put pgx in the module graph of every `uuid` consumer. Import
+  `github.com/faustbrian/go-identifier/uuid/pgxuuid/v2` instead; v3 removes
+  the methods and the root module's pgx requirement. Without them pgx still
+  reads and writes `uuid.ID` through `Scan` and `Value`.
+
 ### Changed
 
 - Run CI with this repository's own `scripts/check.sh` and standard tools

@@ -17,7 +17,9 @@ See [versioned normalization](normalization.md) for processing order, bounded
 Unicode/IDNA behavior, privacy and collision-aware migration requirements.
 
 `uuid` parses RFC UUID versions 1 through 8, generates v4 and monotonic v7, and
-supports pgx UUID values. `ulid` parses consistent uppercase or lowercase text,
+works with pgx through `Scan` and `Value`. The separate
+`github.com/faustbrian/go-identifier/uuid/pgxuuid/v2` module adds native pgx
+UUID support through `pgxuuid.ID` and `pgxuuid.Register`. `ulid` parses consistent uppercase or lowercase text,
 generates monotonic ULIDs, and exposes uppercase and lowercase output. `typeid`
 validates TypeID prefixes, converts canonical UUID text or validated `uuid.ID`
 values, and generates UUIDv7 suffixes. `ksuid` implements the Segment codec and
